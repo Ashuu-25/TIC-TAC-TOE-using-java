@@ -1,0 +1,159 @@
+/* 
+ * Tic Tac Toe - Style Sheet
+ * This CSS file styles the game board and makes it look like a real game
+ */
+
+/* General Page Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    color: white;
+}
+
+/* Container for the game */
+.container {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Main Title */
+h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    color: #00d9ff;
+    text-shadow: 0 0 20px rgba(0, 217, 255, 0.5);
+    letter-spacing: 3px;
+}
+
+/* Status Message - Shows whose turn it is or who won */
+.status {
+    font-size: 1.5rem;
+    margin: 20px 0;
+    padding: 10px 20px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    min-width: 200px;
+    display: inline-block;
+}
+
+/* Game Board - 3x3 Grid */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(3, 100px);
+    gap: 5px;
+    background-color: #333;
+    padding: 5px;
+    border-radius: 10px;
+    margin: 20px auto;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+/* Individual Cell */
+.cell {
+    background: linear-gradient(145deg, #2a2a4a, #1a1a3a);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 5px;
+}
+
+/* Cell hover effect - only for empty cells */
+.cell:not(.x):not(.o):hover {
+    background: linear-gradient(145deg, #3a3a5a, #2a2a4a);
+    transform: scale(1.02);
+}
+
+/* X player styling */
+.cell.x {
+    color: #ff6b6b;
+    text-shadow: 0 0 15px rgba(255, 107, 107, 0.7);
+}
+
+/* O player styling */
+.cell.o {
+    color: #4ecdc4;
+    text-shadow: 0 0 15px rgba(78, 205, 196, 0.7);
+}
+
+/* Winning cell highlight */
+.cell.winner {
+    background: linear-gradient(145deg, #2ecc71, #27ae60);
+    animation: pulse 0.5s ease-in-out;
+}
+
+/* Animation for winning cells */
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* Disabled cell (when game is over) */
+.cell.disabled {
+    cursor: not-allowed;
+}
+
+/* Reset Button */
+.reset-btn {
+    background: linear-gradient(145deg, #00d9ff, #0099cc);
+    color: #1a1a2e;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.reset-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(0, 217, 255, 0.5);
+}
+
+.reset-btn:active {
+    transform: translateY(0);
+}
+
+/* Instructions section */
+.instructions {
+    margin-top: 20px;
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+.instructions p {
+    margin: 5px 0;
+}
+
+/* Responsive design for mobile */
+@media (max-width: 400px) {
+    .board {
+        grid-template-columns: repeat(3, 80px);
+        grid-template-rows: repeat(3, 80px);
+    }
+    
+    .cell {
+        font-size: 2.5rem;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+}
+

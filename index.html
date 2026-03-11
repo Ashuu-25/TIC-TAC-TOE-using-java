@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe - Play Online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <h1>Tic Tac Toe</h1>
+        
+        <!-- Game Status Message -->
+        <div class="status" id="status">Player X's turn</div>
+        
+        <!-- Game Board - 3x3 Grid -->
+        <div class="board" id="board">
+            <!-- Row 0 -->
+            <div class="cell" data-row="0" data-col="0"></div>
+            <div class="cell" data-row="0" data-col="1"></div>
+            <div class="cell" data-row="0" data-col="2"></div>
+            
+            <!-- Row 1 -->
+            <div class="cell" data-row="1" data-col="0"></div>
+            <div class="cell" data-row="1" data-col="1"></div>
+            <div class="cell" data-row="1" data-col="2"></div>
+            
+            <!-- Row 2 -->
+            <div class="cell" data-row="2" data-col="0"></div>
+            <div class="cell" data-row="2" data-col="1"></div>
+            <div class="cell" data-row="2" data-col="2"></div>
+        </div>
+        
+        <!-- Reset Button -->
+        <button class="reset-btn" id="resetBtn">New Game</button>
+        
+        <!-- Instructions -->
+        <div class="instructions">
+            <p>Click on a cell to place your mark!</p>
+            <p>Get 3 in a row to win!</p>
+        </div>
+    </div>
+    
+    <!-- JavaScript for interacting with the API -->
+    <script src="script.js"></script>
+</body>
+</html>
+
